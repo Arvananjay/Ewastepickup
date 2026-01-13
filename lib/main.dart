@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:anjay1/beranda.dart';
+import 'package:anjay1/navbar.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,28 +11,26 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Golden Neon Login',
+      title: 'E-Waste Pick Up',
       debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.system,
-      theme: ThemeData(brightness: Brightness.light, useMaterial3: true),
-      darkTheme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0E1A2B),
+      theme: ThemeData(
+        brightness: Brightness.light,
         useMaterial3: true,
+        scaffoldBackgroundColor: const Color(0xFFE8F5E9),
       ),
-      home: const GoldenNeonLoginPage(),
+      home: const EWasteLoginPage(),
     );
   }
 }
 
-class GoldenNeonLoginPage extends StatefulWidget {
-  const GoldenNeonLoginPage({super.key});
+class EWasteLoginPage extends StatefulWidget {
+  const EWasteLoginPage({super.key});
 
   @override
-  State<GoldenNeonLoginPage> createState() => _GoldenNeonLoginPageState();
+  State<EWasteLoginPage> createState() => _EWasteLoginPageState();
 }
 
-class _GoldenNeonLoginPageState extends State<GoldenNeonLoginPage>
+class _EWasteLoginPageState extends State<EWasteLoginPage>
     with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
@@ -56,14 +54,11 @@ class _GoldenNeonLoginPageState extends State<GoldenNeonLoginPage>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return Scaffold(
       body: Stack(
         children: [
-          // BACKGROUND ANIMATED GOLD GLARE
-          Positioned.fill(child: AnimatedGoldBackground()),
-          Container(
+          Positioned.fill(child: AnimatedGreenBackground()),
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Center(
               child: SingleChildScrollView(
@@ -71,91 +66,69 @@ class _GoldenNeonLoginPageState extends State<GoldenNeonLoginPage>
                   opacity: _fade,
                   child: Column(
                     children: [
+                      Icon(Icons.recycling, size: 90, color: Colors.green[700]),
+                      const SizedBox(height: 12),
                       Text(
-                        "Welcome Back!",
+                        "E-Waste Pick Up",
                         style: TextStyle(
-                          fontSize: 32,
+                          fontSize: 30,
                           fontWeight: FontWeight.bold,
+                          color: Colors.green[800],
                           letterSpacing: 1.2,
-                          color: Colors.amberAccent[200],
-                          shadows: [
-                            Shadow(
-                              color: Colors.amberAccent.withOpacity(0.7),
-                              blurRadius: 20,
-                            ),
-                          ],
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 6),
                       Text(
-                        "Silakan login untuk melanjutkan",
-                        style: TextStyle(color: Colors.amber[100]),
+                        "Kelola limbah elektronikmu dengan mudah & ramah lingkungan",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.green[700]),
                       ),
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 35),
                       Container(
-                        width: double.infinity,
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(30),
-                          color: isDark
-                              ? Colors.black.withOpacity(0.3)
-                              : Colors.white.withOpacity(0.1),
+                          color: Colors.white.withOpacity(0.9),
+                          borderRadius: BorderRadius.circular(24),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.amber.withOpacity(0.5),
-                              blurRadius: 30,
-                              offset: const Offset(-10, -10),
-                            ),
-                            BoxShadow(
-                              color: Colors.amberAccent.withOpacity(0.5),
-                              blurRadius: 30,
-                              offset: const Offset(10, 10),
+                              color: Colors.green.withOpacity(0.3),
+                              blurRadius: 20,
+                              offset: const Offset(0, 10),
                             ),
                           ],
-                          border: Border.all(
-                            color: Colors.amber.withOpacity(0.3),
-                            width: 2,
-                          ),
                         ),
                         child: Form(
                           key: _formKey,
                           child: Column(
                             children: [
-                              SizedBox(
-                                height: 120,
-                                child: Image.asset(
-                                  isDark
-                                      ? "assets/images/upgrisdark.png"
-                                      : "assets/images/upgrislight.png",
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                              const SizedBox(height: 25),
-                              _buildNeonField(
+                              _buildEcoField(
                                 controller: emailController,
-                                icon: Icons.email_rounded,
+                                icon: Icons.email,
                                 label: "Email",
-                                isDark: isDark,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
                                     return "Email wajib diisi";
+                                  }
+                                  if (!RegExp(
+                                    r'^[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}$',
+                                  ).hasMatch(value)) {
+                                    return "Format email tidak valid";
                                   }
                                   return null;
                                 },
                               ),
                               const SizedBox(height: 18),
-                              _buildNeonField(
+                              _buildEcoField(
                                 controller: passController,
-                                icon: Icons.lock_rounded,
+                                icon: Icons.lock,
                                 label: "Password",
-                                isDark: isDark,
                                 obscure: _obscure,
                                 suffix: IconButton(
                                   icon: Icon(
                                     _obscure
                                         ? Icons.visibility_off
                                         : Icons.visibility,
-                                    color: Colors.amber[200],
+                                    color: Colors.green,
                                   ),
                                   onPressed: () {
                                     setState(() {
@@ -170,65 +143,38 @@ class _GoldenNeonLoginPageState extends State<GoldenNeonLoginPage>
                                   return null;
                                 },
                               ),
-                              const SizedBox(height: 30),
+                              const SizedBox(height: 28),
                               SizedBox(
                                 width: double.infinity,
-                                child: ElevatedButton(
+                                child: ElevatedButton.icon(
                                   onPressed: () {
                                     if (_formKey.currentState!.validate()) {
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (_) => Halaman_Utama(),
+                                          builder: (_) => MyHomePage(),
                                         ),
                                       );
                                     }
                                   },
+                                  icon: const Icon(Icons.local_shipping),
+                                  label: const Text("LOGIN"),
                                   style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.green,
+                                    foregroundColor: Colors.white,
                                     padding: const EdgeInsets.symmetric(
-                                      vertical: 16,
-                                    ),
-                                    backgroundColor: Colors.amberAccent,
-                                    foregroundColor: Colors.black,
-                                    elevation: 12,
-                                    shadowColor: Colors.amberAccent.withOpacity(
-                                      0.7,
+                                      vertical: 14,
                                     ),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(30),
+                                      borderRadius: BorderRadius.circular(18),
                                     ),
                                   ),
-                                  child: const Text(
-                                    "LOGIN",
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      letterSpacing: 1.5,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              Text(
-                                "Lupa Password?",
-                                style: TextStyle(
-                                  color: Colors.amber,
-                                  fontWeight: FontWeight.bold,
-                                  shadows: [
-                                    Shadow(
-                                      color: Colors.amberAccent.withOpacity(
-                                        0.8,
-                                      ),
-                                      blurRadius: 10,
-                                    ),
-                                  ],
                                 ),
                               ),
                             ],
                           ),
                         ),
                       ),
-                      const SizedBox(height: 30),
                     ],
                   ),
                 ),
@@ -240,54 +186,43 @@ class _GoldenNeonLoginPageState extends State<GoldenNeonLoginPage>
     );
   }
 
-  Widget _buildNeonField({
+  Widget _buildEcoField({
     required TextEditingController controller,
     required IconData icon,
     required String label,
-    required bool isDark,
     bool obscure = false,
     Widget? suffix,
     String? Function(String?)? validator,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          width: 1.8,
-          color: Colors.amberAccent.withOpacity(0.8),
-        ),
-        boxShadow: [
-          BoxShadow(color: Colors.amberAccent.withOpacity(0.4), blurRadius: 12),
-        ],
-      ),
-      child: TextFormField(
-        controller: controller,
-        obscureText: obscure,
-        style: const TextStyle(color: Colors.white),
-        validator: validator,
-        decoration: InputDecoration(
-          labelText: label,
-          labelStyle: const TextStyle(color: Colors.white, letterSpacing: 1.2),
-          prefixIcon: Icon(icon, color: Colors.amberAccent),
-          suffixIcon: suffix,
-          border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 16,
-          ),
+    return TextFormField(
+      controller: controller,
+      obscureText: obscure,
+      validator: validator,
+      decoration: InputDecoration(
+        prefixIcon: Icon(icon, color: Colors.green),
+        suffixIcon: suffix,
+        labelText: label,
+        filled: true,
+        fillColor: Colors.green.withOpacity(0.05),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: Colors.green.shade300),
         ),
       ),
     );
   }
 }
 
-// Widget animasi background shimmer gold
-class AnimatedGoldBackground extends StatefulWidget {
+// ============================
+// BACKGROUND HIJAU ANIMATED
+// ============================
+class AnimatedGreenBackground extends StatefulWidget {
   @override
-  _AnimatedGoldBackgroundState createState() => _AnimatedGoldBackgroundState();
+  State<AnimatedGreenBackground> createState() =>
+      _AnimatedGreenBackgroundState();
 }
 
-class _AnimatedGoldBackgroundState extends State<AnimatedGoldBackground>
+class _AnimatedGreenBackgroundState extends State<AnimatedGreenBackground>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Alignment> _alignmentAnim;
@@ -297,7 +232,7 @@ class _AnimatedGoldBackgroundState extends State<AnimatedGoldBackground>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 4),
+      duration: const Duration(seconds: 6),
     )..repeat(reverse: true);
 
     _alignmentAnim = AlignmentTween(
@@ -321,8 +256,8 @@ class _AnimatedGoldBackgroundState extends State<AnimatedGoldBackground>
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                Colors.amber.withOpacity(0.3),
-                Colors.yellow.withOpacity(0.2),
+                Colors.green.withOpacity(0.35),
+                Colors.lightGreen.withOpacity(0.2),
               ],
               begin: _alignmentAnim.value,
               end: Alignment.center,
